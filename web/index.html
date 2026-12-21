@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Прокат · рабочее место</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="filmstrip" aria-hidden="true"></div>
+
+    <header class="topbar">
+        <div class="brand">
+            <h1>🎬 Прокат</h1>
+            <p>Рабочее место кассира</p>
+        </div>
+        <div class="alert">Просрочено: 4 выдачи</div>
+    </header>
+
+    <main class="layout">
+        <section class="card">
+            <div class="card-head">
+                <h2>Экземпляры в прокате</h2>
+                <input class="search" type="search" placeholder="Поиск по фильму или клиенту" aria-label="Поиск">
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Клиент</th>
+                            <th>Фильм</th>
+                            <th>Диск</th>
+                            <th>Вернуть до</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="is-late">
+                            <td data-label="Клиент">Виктория Ершова</td>
+                            <td data-label="Фильм">Старый маяк</td>
+                            <td data-label="Диск">DVD-018</td>
+                            <td data-label="Вернуть до">10.12.2026</td>
+                            <td data-label="Статус"><span class="badge badge--late">Просрочено</span></td>
+                        </tr>
+                        <tr class="is-late">
+                            <td data-label="Клиент">Кирилл Сидоров</td>
+                            <td data-label="Фильм">Песок и ветер</td>
+                            <td data-label="Диск">DVD-019</td>
+                            <td data-label="Вернуть до">11.12.2026</td>
+                            <td data-label="Статус"><span class="badge badge--late">Просрочено</span></td>
+                        </tr>
+                        <tr class="is-late">
+                            <td data-label="Клиент">Иван Петров</td>
+                            <td data-label="Фильм">Голос из подвала</td>
+                            <td data-label="Диск">DVD-021</td>
+                            <td data-label="Вернуть до">17.12.2026</td>
+                            <td data-label="Статус"><span class="badge badge--late">Просрочено</span></td>
+                        </tr>
+                        <tr class="is-late">
+                            <td data-label="Клиент">Иван Петров</td>
+                            <td data-label="Фильм">Северный ветер</td>
+                            <td data-label="Диск">DVD-001</td>
+                            <td data-label="Вернуть до">17.12.2026</td>
+                            <td data-label="Статус"><span class="badge badge--late">Просрочено</span></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Клиент">Анна Смирнова</td>
+                            <td data-label="Фильм">Северный ветер</td>
+                            <td data-label="Диск">DVD-002</td>
+                            <td data-label="Вернуть до">21.12.2026</td>
+                            <td data-label="Статус"><span class="badge badge--ok">На руках</span></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Клиент">Дмитрий Козлов</td>
+                            <td data-label="Фильм">Город на воде</td>
+                            <td data-label="Диск">DVD-003</td>
+                            <td data-label="Вернуть до">25.12.2026</td>
+                            <td data-label="Статус"><span class="badge badge--ok">На руках</span></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Клиент">Мария Орлова</td>
+                            <td data-label="Фильм">Последний рейс</td>
+                            <td data-label="Диск">DVD-005</td>
+                            <td data-label="Вернуть до">27.12.2026</td>
+                            <td data-label="Статус"><span class="badge badge--ok">На руках</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <form class="card ticket" action="#" method="post">
+            <h2>Оформить бронь</h2>
+
+            <div class="field">
+                <label for="customer">Клиент</label>
+                <select id="customer" name="customer" required>
+                    <option value="">Выберите клиента</option>
+                    <option>Иван Петров</option>
+                    <option>Анна Смирнова</option>
+                    <option>Дарья Киселёва</option>
+                    <option>Роман Тихонов</option>
+                    <option>Николай Попов</option>
+                    <option>Евгения Широкова</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="copy">Фильм и экземпляр</label>
+                <select id="copy" name="copy" required>
+                    <option value="">Выберите свободный диск</option>
+                    <option>Город на воде · DVD-004</option>
+                    <option>Тихий берег · DVD-006</option>
+                    <option>Стальной путь · DVD-007</option>
+                    <option>Лунный сад · DVD-008</option>
+                    <option>Дом на холме · DVD-010</option>
+                    <option>Дальний свет · DVD-022</option>
+                    <option>Орбита · DVD-023</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="days">Срок проката</label>
+                <select id="days" name="days" required>
+                    <option value="3">3 дня</option>
+                    <option value="7" selected>7 дней</option>
+                    <option value="14">14 дней</option>
+                </select>
+            </div>
+
+            <div class="ticket-divider"></div>
+
+            <button class="btn-primary" type="submit">Оформить бронь</button>
+            <p class="hint">Смена: Игорь Белов, кассир</p>
+        </form>
+    </main>
+
+</body>
+</html>
