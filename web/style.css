@@ -265,6 +265,55 @@ tr.is-late td:first-child {
     text-align: center;
 }
 
+.field-error {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: #ff8a99;
+}
+
+.field select.is-invalid {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(215, 38, 61, 0.25);
+}
+
+.form-message {
+    display: none;
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.form-message--success {
+    background: rgba(62, 207, 142, 0.12);
+    border: 1px solid var(--green);
+    color: var(--green);
+}
+
+.form-message--error {
+    background: rgba(215, 38, 61, 0.12);
+    border: 1px solid var(--red);
+    color: #ff8a99;
+}
+
+.empty-state {
+    margin: 16px 0 0;
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+}
+
+@keyframes flash {
+    from { background: rgba(242, 182, 50, 0.25); }
+    to { background: transparent; }
+}
+
+tr.is-new td {
+    animation: flash 1.6s ease-out;
+}
+
 @media (max-width: 900px) {
     .layout {
         grid-template-columns: 1fr;
@@ -326,7 +375,8 @@ tr.is-late td:first-child {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .alert::before {
+    .alert::before,
+    tr.is-new td {
         animation: none;
     }
 
