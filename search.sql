@@ -71,4 +71,5 @@ JOIN customers cu ON cu.customer_id = b.customer_id
 JOIN copies c ON c.copy_id = bi.copy_id
 JOIN movies m ON m.movie_id = c.movie_id
 WHERE b.booked_at >= DATE '2026-12-01'
+AND b.booked_at < DATE '2027-01-01'
 ORDER BY b.due_date, b.booking_id, c.copy_id;
