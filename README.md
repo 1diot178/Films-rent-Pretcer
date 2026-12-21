@@ -103,3 +103,102 @@
 ### Нормализация
 
 Название, год и жанр фильма вынесены из таблицы экземпляров в отдельную таблицу `movies`. Иначе у каждого диска одного фильма эти данные повторялись бы и могли расходиться. Теперь фильм описан один раз, а `copies` хранит только то, что относится к конкретному диску: инвентарный код и состояние.
+
+## ДЗ 2. Таблицы и данные
+
+### ER-диаграмма
+
+```mermaid
+erDiagram
+    movies ||--o{ copies : "имеет экземпляры"
+    customers ||--o{ bookings : "оформляет"
+    employees ||--o{ bookings : "принимает"
+    bookings ||--o{ booking_items : "содержит"
+    copies ||--o{ booking_items : "входит в"
+
+    movies {
+        int movie_id PK
+        string title
+        int release_year
+        string genre
+    }
+    copies {
+        int copy_id PK
+        int movie_id FK
+        string inventory_code UK
+        string condition
+    }
+    customers {
+        int customer_id PK
+        string full_name
+        string phone UK
+    }
+    employees {
+        int employee_id PK
+        string full_name
+        string position
+    }
+    bookings {
+        int booking_id PK
+        int customer_id FK
+        int employee_id FK
+        date booked_at
+        date due_date
+    }
+    booking_items {
+        int booking_id PK, FK
+        int copy_id PK, FK
+        date returned_at
+    }
+```
+
+### Порядок запуска
+
+На пустой базе `film_rental`:
+
+```bash
+psql -U postgres -d film_rental -f db/schema.sql
+psql -U postgres -d film_rental -f db/seed.sql
+```
+
+Оба файла выполняются целиком без ошибок. Те же файлы можно открыть в pgAdmin (Query Tool) и выполнить по F5.
+
+### Состав тестовых данных
+
+В каждой основной и в связующей таблице не менее 20 записей. Особые случаи:
+
+- допустимый NULL: 7 открытых выдач без `returned_at`;
+- записи без операций: экземпляры DVD-022, DVD-023 и DVD-024 ни разу не выдавали, клиенты с 19 по 22 ничего не бронировали;
+- границы периода: брони от 1 ноября и от 1 декабря 2026;
+- разные итоги по сотрудникам: у Ольги Мироновой 9 броней, у Игоря Белова 5, у Светланы Ким 4, у Артура Назарова 2, у Полины Рябовой и Дениса Кузьмина по 1, у остальных нет броней.
+
+### Число строк после seed.sql
+
+```sql
+SELECT 'movies' AS t, COUNT(*) FROM movies
+UNION ALL SELECT 'copies', COUNT(*) FROM copies
+UNION ALL SELECT 'customers', COUNT(*) FROM customers
+UNION ALL SELECT 'employees', COUNT(*) FROM employees
+UNION ALL SELECT 'bookings', COUNT(*) FROM bookings
+UNION ALL SELECT 'booking_items', COUNT(*) FROM booking_items;
+```
+
+| Таблица | Строк |
+|---|---|
+| movies | 22 |
+| copies | 24 |
+| customers | 22 |
+| employees | 20 |
+| bookings | 22 |
+| booking_items | 25 |
+
+### Проверка ограничений
+
+Команды лежат в `db/checks.sql` и выполняются отдельно от `seed.sql`. Каждую команду запускаю по одной.
+
+| Проверка | Команда | Сработавшее ограничение |
+|---|---|---|
+| Ссылка на несуществующий экземпляр | `INSERT INTO booking_items (booking_id, copy_id) VALUES (1, 999);` | внешний ключ `booking_items_copy_id_fkey`: экземпляра 999 нет в `copies` |
+| Дубль телефона клиента | `INSERT INTO customers (customer_id, full_name, phone) VALUES (100, 'Тест Дубль', '+79001000001');` | UNIQUE `customers_phone_key`: телефон `+79001000001` уже есть |
+
+В обоих случаях PostgreSQL отклоняет запись, число строк в таблицах не меняется.
