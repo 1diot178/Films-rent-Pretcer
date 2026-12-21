@@ -147,9 +147,6 @@ body {
     border-color: var(--gold);
 }
 
-.field select:user-invalid {
-    border-color: var(--red);
-}
 
 .table-wrap {
     overflow-x: auto;

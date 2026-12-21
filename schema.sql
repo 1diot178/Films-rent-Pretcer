@@ -47,3 +47,7 @@ CREATE TABLE booking_items (
     returned_at DATE,
     PRIMARY KEY (booking_id, copy_id)
 );
+-- Один экземпляр не может одновременно находиться в двух открытых выдачах.
+CREATE UNIQUE INDEX booking_items_one_open_copy
+ON booking_items (copy_id)
+WHERE returned_at IS NULL;
