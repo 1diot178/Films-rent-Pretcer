@@ -381,3 +381,16 @@ tr.is-new td {
         transition: none;
     }
 }
+a, #clear-search { color: var(--gold); }
+#clear-search { background: none; border: none; font: inherit; text-decoration: underline; cursor: pointer; }
+#report { grid-column: 1 / -1; }
+.card, fieldset { min-width: 0; }
+fieldset { margin: 0; padding: 8px; border: 1px solid var(--line); border-radius: 10px; }
+legend { font-size: 14px; color: var(--muted); }
+#copies { max-height: 220px; overflow-y: auto; }
+#copies label { display: flex; gap: 8px; margin: 0; padding: 7px; color: var(--text); cursor: pointer; }
+#copies label:hover, #copies label:has(:checked) { background: var(--panel-2); }
+#copies input { accent-color: var(--gold); }
+#rentals small { display: block; color: var(--muted); }
+tr[hidden] { display: none; }
+#report small { display: block; color: var(--muted); }
