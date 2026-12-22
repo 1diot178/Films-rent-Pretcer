@@ -139,6 +139,7 @@ INSERT INTO booking_items (booking_id, copy_id, returned_at) VALUES
 (16, 18, NULL),
 (17, 19, NULL),
 (18, 20, '2026-12-14'),
+(18, 9, '2026-12-24'),
 (19, 1, NULL),
 (19, 21, NULL),
 (20, 2, NULL),
